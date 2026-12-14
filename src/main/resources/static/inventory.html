@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Stockroom — Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Stockroom home"><span class="brand-mark">S</span><span>stockroom<span class="brand-dot">.</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span>Overview</a>
+        <a class="nav-item" href="#inventory"><span class="nav-icon">▤</span>Inventory <span id="nav-count" class="nav-count">—</span></a>
+        <a class="nav-item" href="#add-product"><span class="nav-icon">＋</span>Add product</a>
+        <a class="nav-item" href="orders.html"><span class="nav-icon">▣</span>Orders</a>
+        <a class="nav-item" href="shop.html"><span class="nav-icon">⌑</span>Storefront</a>
+        <a class="nav-item" href="admin.html?preview=1"><span class="nav-icon">⌂</span>Admin workspace</a>
+        <a class="nav-item" href="manager.html?preview=1"><span class="nav-icon">◫</span>Manager view</a>
+        <a class="nav-item" href="stock-handler.html?preview=1"><span class="nav-icon">⇥</span>Stock handling</a>
+        <a class="nav-item" href="login.html"><span class="nav-icon">↗</span>Sign in</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="api-status"><span class="status-dot"></span><span><strong>API connection</strong><small id="connection-label">Checking service…</small></span></div><div class="sidebar-foot">EMart inventory · v1.0</div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="topbar-right"><span class="today-label" id="today-label"></span><span class="avatar">D</span><span class="user-name">Dharun</span></div></header>
+      <div class="page-wrap">
+        <section class="page-heading" id="overview"><div><p class="eyebrow">INVENTORY MANAGEMENT</p><h1>Your inventory, <span>in focus.</span></h1><p class="subheading">A clear view of your products and stock, all in one place.</p></div><button class="button button-primary" id="add-top-button"><span>＋</span> Add product</button></section>
+
+        <section class="metrics" aria-label="Inventory summary">
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Total products</span><span class="metric-icon purple">▤</span></div><div class="metric-value" id="metric-products">—</div><div class="metric-note">Across your catalogue</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Units in stock</span><span class="metric-icon green">▧</span></div><div class="metric-value" id="metric-units">—</div><div class="metric-note">Items ready to sell</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Inventory value</span><span class="metric-icon amber">＄</span></div><div class="metric-value" id="metric-value">—</div><div class="metric-note">Based on current stock</div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">Low stock</span><span class="metric-icon rose">↘</span></div><div class="metric-value" id="metric-low">—</div><div class="metric-note">Products with 5 or fewer units</div></article>
+        </section>
+
+        <section class="inventory-panel" id="inventory">
+          <div class="panel-heading"><div><h2>Product inventory</h2><p>Manage, search, and update your catalogue.</p></div><button class="button button-secondary refresh-button" id="refresh-button"><span>↻</span> Refresh</button></div>
+          <div class="toolbar"><label class="searchbox"><span>⌕</span><input id="search-input" type="search" placeholder="Search by product name or ID…" autocomplete="off"><kbd>↵</kbd></label><div class="toolbar-filters"><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select><select id="stock-filter" aria-label="Filter by stock"><option value="">Any stock level</option><option value="low">Low stock (≤ 5)</option><option value="out">Out of stock</option></select></div></div>
+          <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>RATING</th><th class="actions-heading">ACTIONS</th></tr></thead><tbody id="products-body"><tr><td colspan="6"><div class="table-state"><span class="loader"></span>Connecting to inventory…</div></td></tr></tbody></table></div>
+          <div class="table-footer"><span id="result-count">Loading products</span><div class="pagination"><button id="prev-page" aria-label="Previous page" disabled>←</button><span id="page-label">Page 1</span><button id="next-page" aria-label="Next page" disabled>→</button></div></div>
+        </section>
+        <footer class="page-footer"><span>Stockroom <span class="footer-dot">●</span> Inventory made simple.</span><span id="api-base-display"></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="modal"><form id="product-form" method="dialog"><div class="modal-head"><div><p class="eyebrow" id="form-eyebrow">NEW PRODUCT</p><h2 id="form-title">Add a product</h2><p class="modal-subtitle" id="form-subtitle">Fill in the details to add to your inventory.</p></div><button class="icon-button close-dialog" type="button" aria-label="Close">×</button></div><input type="hidden" id="product-id"><div class="form-grid"><label class="field field-wide">Product name <span>*</span><input id="product-name" name="name" required minlength="2" maxlength="100" placeholder="e.g. Wireless Headphones"></label><label class="field">Category <span>*</span><input id="product-category" name="category" required minlength="2" maxlength="50" placeholder="e.g. Electronics"></label><label class="field">Seller <span>*</span><input id="product-seller" name="seller" required minlength="2" maxlength="100" placeholder="Seller name"></label><label class="field">Price <span>*</span><div class="input-prefix"><span>₹</span><input id="product-price" name="price" required type="number" min="0.01" max="999999.99" step="0.01" placeholder="0.00"></div></label><label class="field">Stock quantity <span>*</span><input id="product-stock" name="stock" required type="number" min="0" max="100000" step="1" placeholder="0"></label><label class="field field-wide">Description <span>*</span><textarea id="product-description" name="description" required minlength="10" maxlength="1000" rows="3" placeholder="Tell customers a little about this product…"></textarea></label><label class="field field-wide">Image URL <small>Optional</small><input id="product-image" name="image" type="url" placeholder="https://example.com/image.jpg"></label></div><div class="form-message" id="form-message" role="status"></div><div class="modal-actions"><button type="button" class="button button-secondary close-dialog">Cancel</button><button type="submit" class="button button-primary" id="save-button">Save product</button></div></form></dialog>
+  <dialog id="detail-dialog" class="modal detail-modal"><div id="detail-content"></div></dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>
